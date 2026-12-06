@@ -1,0 +1,361 @@
+.booth-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.booth-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.booth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .booth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Physical Hardware Chassis */
+.evm-unit {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.evm-unit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.evm-unit-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e293b;
+}
+
+.evm-unit-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: monospace;
+}
+
+/* LEDs */
+.led-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: #1e293b;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.led-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.led-bulb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #334155;
+  border: 1px solid #475569;
+  transition: all 0.2s ease;
+}
+
+.led-bulb.green-on {
+  background: #22c55e;
+  box-shadow: 0 0 12px #22c55e, 0 0 4px #86efac;
+  border-color: #bbf7d0;
+}
+
+.led-bulb.red-on {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444, 0 0 4px #fca5a5;
+  border-color: #fecaca;
+}
+
+.led-bulb.blue-on {
+  background: #3b82f6;
+  box-shadow: 0 0 14px #3b82f6, 0 0 6px #93c5fd;
+  border-color: #bfdbfe;
+}
+
+.led-bulb.amber-on {
+  background: #f59e0b;
+  box-shadow: 0 0 12px #f59e0b;
+  border-color: #fde68a;
+}
+
+/* 20x4 Character LCD Screen */
+.lcd-bezel {
+  background: #0f172a;
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 3px solid #334155;
+  margin-bottom: 1rem;
+}
+
+.lcd-screen {
+  background: linear-gradient(180deg, #166534 0%, #14532d 100%);
+  border: 2px solid #22c55e44;
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: #bbf7d0;
+  text-shadow: 0 0 6px rgba(134, 239, 172, 0.45);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lcd-line {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* RFID Cards */
+.rfid-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.rfid-card-btn {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rfid-card-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.12);
+}
+
+.rfid-card-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rfid-card-btn.voted {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* Tactile EVM Buttons */
+.officer-unlock-btn {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 2px solid #b45309;
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #92400e;
+  transition: all 0.1s ease;
+}
+
+.officer-unlock-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #92400e;
+}
+
+.officer-unlock-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ballot Unit Candidate Strips */
+.ballot-paper {
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.ballot-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 24px 82px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid #cbd5e1;
+  background: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.ballot-row:last-child {
+  border-bottom: none;
+}
+
+.ballot-row.selected {
+  background: #eff6ff;
+}
+
+.ballot-serial {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #334155;
+  text-align: center;
+}
+
+.ballot-push-btn {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 2px solid #1d4ed8;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1e40af;
+  transition: all 0.1s ease;
+}
+
+.ballot-push-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1e40af;
+}
+
+.ballot-push-btn:disabled {
+  background: #94a3b8;
+  border-color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cast-confirm-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 2px solid #047857;
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #065f46;
+  transition: all 0.1s ease;
+}
+
+.cast-confirm-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #065f46;
+}
+
+.cast-confirm-btn:disabled {
+  background: #94a3b8;
+  border-color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* VVPAT Printer Window */
+.vvpat-window {
+  background: #0f172a;
+  border: 3px solid #334155;
+  border-radius: 12px;
+  padding: 1rem;
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.vvpat-slip {
+  width: 100%;
+  max-width: 280px;
+  background: #fffbeb;
+  border: 1px dashed #94a3b8;
+  border-radius: 4px;
+  padding: 0.85rem;
+  color: #0f172a;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.78rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: slipPrint 0.45s ease-out;
+}
+
+@keyframes slipPrint {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.telemetry-log {
+  background: #0f172a;
+  color: #94a3b8;
+  font-family: monospace;
+  font-size: 0.74rem;
+  border-radius: 10px;
+  padding: 0.75rem;
+  height: 195px;
+  overflow-y: auto;
+  border: 1px solid #334155;
+}
+
+.telemetry-line {
+  padding: 0.15rem 0;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+  word-break: break-word;
+}

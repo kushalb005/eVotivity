@@ -6,6 +6,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import VoterDashboard from './pages/VoterDashboard';
 import VoteWizardPage from './pages/VoteWizardPage';
 import ResultsPage from './pages/ResultsPage';
+import BoothSimulatorPage from './pages/BoothSimulatorPage';
 
 export default function App() {
   const [activePage, setActivePage] = useState(() => {
@@ -206,6 +207,13 @@ export default function App() {
         )}
         {activePage === 'results' && selectedElection && (
           <ResultsPage election={selectedElection} />
+        )}
+        {activePage === 'booth-sim' && (
+          <BoothSimulatorPage
+            elections={elections}
+            selectElectionForResults={selectElectionForResults}
+            onVoteRecorded={fetchElections}
+          />
         )}
       </div>
 

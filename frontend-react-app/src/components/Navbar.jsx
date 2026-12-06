@@ -26,6 +26,12 @@ export default function Navbar({ activePage, setActivePage, walletAddress, conne
         >
           Admin Portal
         </span>
+        <span 
+          className={`nav-link ${activePage === 'booth-sim' ? 'active' : ''}`}
+          onClick={() => setActivePage('booth-sim')}
+        >
+          Booth Simulator
+        </span>
         <button onClick={connectWallet} className="btn btn-outline">
           {walletAddress ? `Wallet: ${walletAddress.substring(0, 6)}...${walletAddress.substring(walletAddress.length - 4)}` : 'Connect MetaMask'}
         </button>
